@@ -93,12 +93,12 @@
 
         <button type="submit"
           class="w-full bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-bold py-3 rounded-xl shadow-md transition cursor-pointer">
-          Masuk ke Ruang Ujian
+          Masuk ke Menu Drive Ujian
         </button>
       </form>
     </section>
 
-    <!-- VIEW 2: RUANG UJIAN / DAFTAR GOOGLE FORM & DRIVE -->
+    <!-- VIEW 2: MENU 3 LINK GOOGLE DRIVE (KELAS X, XI, XII) -->
     <section id="examSection" class="hidden w-full space-y-6">
       <!-- Kartu Identitas Peserta -->
       <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -109,7 +109,7 @@
           <h2 id="displayNama" class="text-xl font-extrabold text-slate-900 mt-2">-</h2>
           <p class="text-sm text-slate-600">
             NISN/No. Peserta: <span id="displayNisn" class="font-semibold text-slate-800">-</span> &bull;
-            Kelas: <span id="displayKelas" class="font-semibold text-slate-800">-</span>
+            Kelas Terpilih: <span id="displayKelas" class="font-semibold text-emerald-800">-</span>
           </p>
         </div>
 
@@ -125,43 +125,19 @@
         </div>
       </div>
 
-      <!-- Tata Tertib Singkat -->
+      <!-- Petunjuk Singkat -->
       <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-950">
-        <p class="font-bold mb-1">Petunjuk Pengerjaan:</p>
+        <p class="font-bold mb-1">Petunjuk Akses Google Drive:</p>
         <ul class="list-disc list-inside space-y-1 text-amber-900">
-          <li>Pilih mata pelajaran yang sesuai dengan jadwal hari ini, lalu klik tombol <strong>Mulai Ujian (Google Form)</strong>.</li>
-          <li>Jika ujian memerlukan berkas lampiran, soal bacaan, atau pengumpulan file, silakan buka menu <strong>Google Drive Ujian</strong> di bawah.</li>
-          <li>Pastikan mengisi Nama Lengkap dan Kelas sesuai identitas di atas sebelum menekan tombol <strong>Kirim / Submit</strong>.</li>
+          <li>Klik tombol <strong>Buka Google Drive</strong> sesuai jenjang kelas kamu (<strong>Kelas X</strong>, <strong>Kelas XI</strong>, atau <strong>Kelas XII</strong>).</li>
+          <li>Pastikan mengisi identitas pada form/berkas di dalam Drive sesuai data yang sudah kamu masukkan.</li>
         </ul>
       </div>
 
-      <!-- Menu Akses Google Drive (Tampil jika link diisi) -->
-      <div id="driveCardSection" class="bg-gradient-to-r from-sky-900 to-blue-800 text-white rounded-2xl p-5 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div class="flex items-start gap-3.5">
-          <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0 mt-0.5">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
-            </svg>
-          </div>
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Folder Berkas & Lampiran</span>
-            <h3 id="driveTitleDisplay" class="text-base sm:text-lg font-extrabold">Google Drive Materi / Naskah Ujian</h3>
-            <p id="driveDescDisplay" class="text-xs text-sky-100 mt-0.5">Akses folder soal lampiran, kisi-kisi, atau unggah berkas ujian di sini.</p>
-          </div>
-        </div>
-        <a id="driveBtnLink" href="#" target="_blank" rel="noopener noreferrer"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow transition shrink-0">
-          <span>Buka Google Drive</span>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-          </svg>
-        </a>
-      </div>
-
-      <!-- Daftar Mata Pelajaran -->
+      <!-- 3 Kartu Link Google Drive -->
       <div>
-        <h3 class="text-base font-extrabold text-slate-800 mb-3">Daftar Link Google Form Ujian</h3>
-        <div id="subjectGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <h3 class="text-base font-extrabold text-slate-800 mb-3">Akses Google Drive Ujian (Kelas X, XI, XII)</h3>
+        <div id="driveGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <!-- Diisi otomatis via JavaScript -->
         </div>
       </div>
@@ -174,7 +150,7 @@
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <p>&copy; 2026 Panitia Ujian SMAS Nasyrul Ulum Gegesik. All rights reserved.</p>
       <button onclick="openAdminModal()" class="text-slate-400 hover:text-emerald-700 font-medium underline cursor-pointer">
-        Pengaturan Link, Drive & Token (Admin)
+        Pengaturan Link Drive & Token (Admin)
       </button>
     </div>
   </footer>
@@ -183,12 +159,12 @@
   <div id="adminModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b pb-3">
-        <h3 class="font-extrabold text-slate-800">Pengaturan Portal Ujian</h3>
+        <h3 class="font-extrabold text-slate-800">Pengaturan Token & 3 Link Google Drive</h3>
         <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg cursor-pointer">&times;</button>
       </div>
 
       <div id="adminAuthBox" class="space-y-3">
-        <p class="text-xs text-slate-600">Masukkan sandi admin untuk mengubah token, link Google Drive, atau link Google Form sementara di perangkat ini.</p>
+        <p class="text-xs text-slate-600">Masukkan sandi admin untuk mengubah token atau link Google Drive Kelas X, XI, dan XII sementara di perangkat ini.</p>
         <input type="password" id="adminPassInput" placeholder="Sandi Admin (default: admin123)"
           class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
         <button onclick="verifyAdmin()" class="w-full bg-emerald-700 text-white font-bold py-2 rounded-xl text-sm cursor-pointer">
@@ -207,22 +183,8 @@
           <input type="text" id="editToken" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm uppercase font-bold" />
         </div>
 
-        <!-- Pengaturan Link Google Drive -->
-        <div class="p-3.5 rounded-xl border border-sky-200 bg-sky-50/70 space-y-2">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-extrabold text-sky-900">Menu Google Drive</p>
-            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-900 cursor-pointer">
-              <input type="checkbox" id="editDriveActive" class="rounded text-sky-600" />
-              <span>Tampilkan Menu</span>
-            </label>
-          </div>
-          <input type="text" id="editDriveTitle" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="Judul Menu Drive (misal: Folder Soal & Lampiran)" />
-          <input type="text" id="editDriveDesc" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="Keterangan singkat" />
-          <input type="url" id="editDriveLink" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="https://drive.google.com/drive/folders/..." />
-        </div>
-
-        <!-- Daftar Link Google Form -->
-        <div id="editSubjectsContainer" class="space-y-3"></div>
+        <!-- Editor 3 Link Drive -->
+        <div id="editDriveContainer" class="space-y-3"></div>
 
         <div class="flex gap-2 pt-2">
           <button onclick="saveAdminConfig()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-sm cursor-pointer">
@@ -238,48 +200,38 @@
 
   <script>
     // =========================================================================
-    // PENGATURAN UTAMA (EDIT BAGIAN INI DI GITHUB UNTUK MENGUBAH TOKEN & LINK)
+    // PENGATURAN UTAMA (EDIT BAGIAN INI DI GITHUB UNTUK MENGUBAH TOKEN & DRIVE)
     // =========================================================================
     const DEFAULT_CONFIG = {
       adminPassword: "admin123",
       tokenUjian: "NU2026",
-      googleDrive: {
-        aktif: true,
-        judul: "Google Drive Berkas & Lampiran Ujian",
-        deskripsi: "Klik tombol di samping untuk membuka folder soal lampiran, kisi-kisi, atau pengumpulan berkas.",
-        link: "https://drive.google.com/drive/folders/https://drive.google.com/drive/u/0/folders/1-izIh61sB-pg2ZI-pQ6cXDUllusMB4xl"
-      },
-      daftarMapel: [
+      driveKelas: [
         {
-          nama: "Pendidikan Agama Islam & Budi Pekerti",
-          jadwal: "Senin • 07.30 - 09.00 WIB",
-          kelas: "Kelas X, XI, XII",
-          linkGform: "https://forms.gle/CONTOH-LINK-GFORM-1"
+          kodeKelas: "X",
+          judul: "Google Drive Kelas X",
+          keterangan: "Akses folder ujian & berkas peserta didik Kelas X.",
+          linkDrive: "https://drive.google.com/drive/folders/LINK-DRIVE-KELAS-X"
         },
         {
-          nama: "Bahasa Indonesia",
-          jadwal: "Senin • 09.30 - 11.00 WIB",
-          kelas: "Kelas X, XI, XII",
-          linkGform: "https://forms.gle/CONTOH-LINK-GFORM-2"
+          kodeKelas: "XI",
+          judul: "Google Drive Kelas XI",
+          keterangan: "Akses folder ujian & berkas peserta didik Kelas XI.",
+          linkDrive: "https://drive.google.com/drive/folders/LINK-DRIVE-KELAS-XI"
         },
         {
-          nama: "Matematika Umum",
-          jadwal: "Selasa • 07.30 - 09.30 WIB",
-          kelas: "Kelas X, XI, XII",
-          linkGform: "https://forms.gle/CONTOH-LINK-GFORM-3"
-        },
-        {
-          nama: "Bahasa Inggris",
-          jadwal: "Selasa • 10.00 - 11.30 WIB",
-          kelas: "Kelas X, XI, XII",
-          linkGform: "https://forms.gle/CONTOH-LINK-GFORM-4"
+          kodeKelas: "XII",
+          judul: "Google Drive Kelas XII",
+          keterangan: "Akses folder ujian & berkas peserta didik Kelas XII.",
+          linkDrive: "https://drive.google.com/drive/folders/LINK-DRIVE-KELAS-XII"
         }
       ]
     };
 
     // Muat konfigurasi
-    let storedConfig = JSON.parse(localStorage.getItem("nu_exam_config"));
-    let appConfig = storedConfig ? { ...DEFAULT_CONFIG, ...storedConfig } : JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    let storedConfig = JSON.parse(localStorage.getItem("nu_drive_only_config"));
+    let appConfig = storedConfig && Array.isArray(storedConfig.driveKelas)
+      ? { ...DEFAULT_CONFIG, ...storedConfig }
+      : JSON.parse(JSON.stringify(DEFAULT_CONFIG));
 
     // Jam & Tanggal Real-Time
     function updateClock() {
@@ -292,39 +244,36 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    // Render Menu Google Drive & Daftar Mata Pelajaran
-    function renderExamPortal() {
-      // Bagian Google Drive
-      const driveSection = document.getElementById("driveCardSection");
-      if (appConfig.googleDrive && appConfig.googleDrive.aktif && appConfig.googleDrive.link) {
-        driveSection.classList.remove("hidden");
-        document.getElementById("driveTitleDisplay").textContent = appConfig.googleDrive.judul || "Google Drive Ujian";
-        document.getElementById("driveDescDisplay").textContent = appConfig.googleDrive.deskripsi || "";
-        document.getElementById("driveBtnLink").href = appConfig.googleDrive.link;
-      } else {
-        driveSection.classList.add("hidden");
-      }
-
-      // Bagian Daftar Google Form
-      const grid = document.getElementById("subjectGrid");
+    // Render 3 Link Google Drive (Kelas X, XI, XII)
+    function renderDriveCards(selectedKelas = "") {
+      const grid = document.getElementById("driveGrid");
       grid.innerHTML = "";
-      appConfig.daftarMapel.forEach((mapel, index) => {
+
+      appConfig.driveKelas.forEach((item) => {
+        const isSelected = selectedKelas === item.kodeKelas;
         const card = document.createElement("div");
-        card.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-4";
+        card.className = `rounded-2xl border p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-4 ${
+          isSelected
+            ? "bg-emerald-50/70 border-emerald-500 ring-2 ring-emerald-500/20"
+            : "bg-white border-slate-200"
+        }`;
+
         card.innerHTML = `
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-md">Sesi ${index + 1}</span>
-              <span class="text-xs text-slate-500 font-medium">${mapel.jadwal}</span>
+              <span class="text-xs font-extrabold text-emerald-900 bg-amber-300 px-2.5 py-0.5 rounded-md">
+                KELAS ${item.kodeKelas}
+              </span>
+              ${isSelected ? `<span class="text-[11px] font-bold text-emerald-700">Kelas Anda</span>` : ""}
             </div>
-            <h4 class="text-base font-extrabold text-slate-900">${mapel.nama}</h4>
-            <p class="text-xs text-slate-500 mt-1">Target: ${mapel.kelas}</p>
+            <h4 class="text-base font-extrabold text-slate-900">${item.judul}</h4>
+            <p class="text-xs text-slate-600 mt-1">${item.keterangan}</p>
           </div>
-          <a href="${mapel.linkGform}" target="_blank" rel="noopener noreferrer"
+          <a href="${item.linkDrive}" target="_blank" rel="noopener noreferrer"
             class="w-full inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm py-2.5 px-4 rounded-xl transition">
-            <span>Mulai Ujian (Google Form)</span>
+            <span>Buka Google Drive</span>
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
             </svg>
           </a>
         `;
@@ -348,28 +297,28 @@
 
       errorMsg.classList.add("hidden");
       const studentData = { nisn, nama, kelas };
-      sessionStorage.setItem("nu_student", JSON.stringify(studentData));
+      sessionStorage.setItem("nu_drive_student", JSON.stringify(studentData));
       showExamRoom(studentData);
     });
 
     function showExamRoom(student) {
       document.getElementById("displayNama").textContent = student.nama;
       document.getElementById("displayNisn").textContent = student.nisn;
-      document.getElementById("displayKelas").textContent = student.kelas;
-      renderExamPortal();
+      document.getElementById("displayKelas").textContent = `Kelas ${student.kelas}`;
+      renderDriveCards(student.kelas);
       document.getElementById("loginSection").classList.add("hidden");
       document.getElementById("examSection").classList.remove("hidden");
     }
 
     function logout() {
-      sessionStorage.removeItem("nu_student");
+      sessionStorage.removeItem("nu_drive_student");
       document.getElementById("examSection").classList.add("hidden");
       document.getElementById("loginSection").classList.remove("hidden");
       document.getElementById("token").value = "";
     }
 
     function copyIdentity() {
-      const student = JSON.parse(sessionStorage.getItem("nu_student"));
+      const student = JSON.parse(sessionStorage.getItem("nu_drive_student"));
       if (!student) return;
       const text = `Nama: ${student.nama} | NISN: ${student.nisn} | Kelas: ${student.kelas}`;
       navigator.clipboard.writeText(text).then(() => {
@@ -380,7 +329,7 @@
     }
 
     // Cek sesi login aktif saat refresh
-    const savedStudent = JSON.parse(sessionStorage.getItem("nu_student"));
+    const savedStudent = JSON.parse(sessionStorage.getItem("nu_drive_student"));
     if (savedStudent) {
       showExamRoom(savedStudent);
     }
@@ -410,24 +359,16 @@
 
     function loadAdminFields() {
       document.getElementById("editToken").value = appConfig.tokenUjian;
-
-      // Muat field Google Drive
-      const driveData = appConfig.googleDrive || DEFAULT_CONFIG.googleDrive;
-      document.getElementById("editDriveActive").checked = driveData.aktif;
-      document.getElementById("editDriveTitle").value = driveData.judul;
-      document.getElementById("editDriveDesc").value = driveData.deskripsi;
-      document.getElementById("editDriveLink").value = driveData.link;
-
-      // Muat field Mapel
-      const container = document.getElementById("editSubjectsContainer");
+      const container = document.getElementById("editDriveContainer");
       container.innerHTML = "";
-      appConfig.daftarMapel.forEach((m, idx) => {
+
+      appConfig.driveKelas.forEach((d, idx) => {
         container.innerHTML += `
           <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-            <p class="text-xs font-bold text-emerald-800">Mapel ${idx + 1}</p>
-            <input type="text" id="mapelNama_${idx}" value="${m.nama}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" placeholder="Nama Mapel" />
-            <input type="text" id="mapelJadwal_${idx}" value="${m.jadwal}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" placeholder="Jadwal" />
-            <input type="url" id="mapelLink_${idx}" value="${m.linkGform}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" placeholder="Link Google Form" />
+            <p class="text-xs font-bold text-emerald-800">Link Drive Kelas ${d.kodeKelas}</p>
+            <input type="text" id="driveJudul_${idx}" value="${d.judul}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="Judul Drive" />
+            <input type="text" id="driveKet_${idx}" value="${d.keterangan}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="Keterangan" />
+            <input type="url" id="driveLink_${idx}" value="${d.linkDrive}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="https://drive.google.com/..." />
           </div>
         `;
       });
@@ -435,31 +376,25 @@
 
     function saveAdminConfig() {
       appConfig.tokenUjian = document.getElementById("editToken").value.trim().toUpperCase() || "NU2026";
-
-      appConfig.googleDrive = {
-        aktif: document.getElementById("editDriveActive").checked,
-        judul: document.getElementById("editDriveTitle").value.trim(),
-        deskripsi: document.getElementById("editDriveDesc").value.trim(),
-        link: document.getElementById("editDriveLink").value.trim()
-      };
-
-      appConfig.daftarMapel.forEach((m, idx) => {
-        m.nama = document.getElementById(`mapelNama_${idx}`).value.trim();
-        m.jadwal = document.getElementById(`mapelJadwal_${idx}`).value.trim();
-        m.linkGform = document.getElementById(`mapelLink_${idx}`).value.trim();
+      appConfig.driveKelas.forEach((d, idx) => {
+        d.judul = document.getElementById(`driveJudul_${idx}`).value.trim();
+        d.keterangan = document.getElementById(`driveKet_${idx}`).value.trim();
+        d.linkDrive = document.getElementById(`driveLink_${idx}`).value.trim();
       });
 
-      localStorage.setItem("nu_exam_config", JSON.stringify(appConfig));
-      renderExamPortal();
+      localStorage.setItem("nu_drive_only_config", JSON.stringify(appConfig));
+      const student = JSON.parse(sessionStorage.getItem("nu_drive_student"));
+      renderDriveCards(student ? student.kelas : "");
       alert("Perubahan berhasil disimpan di perangkat ini!");
       closeAdminModal();
     }
 
     function resetDefaultConfig() {
-      localStorage.removeItem("nu_exam_config");
+      localStorage.removeItem("nu_drive_only_config");
       appConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
       loadAdminFields();
-      renderExamPortal();
+      const student = JSON.parse(sessionStorage.getItem("nu_drive_student"));
+      renderDriveCards(student ? student.kelas : "");
       alert("Pengaturan dikembalikan ke bawaan kode!");
     }
   </script>
