@@ -29,7 +29,7 @@
           NU
         </div>
         <div>
-          <p class="text-xs uppercase tracking-widest text-amber-300 font-semibold">Sistem Akses Ujian Berbasis Daring</p>
+          <p class="text-xs uppercase tracking-widest text-amber-300 font-semibold">Portal Penyalur Drive Ujian</p>
           <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">SMAS NASYRUL ULUM GEGESIK</h1>
           <p class="text-xs text-emerald-100 mt-0.5">Kec. Gegesik, Kab. Cirebon, Jawa Barat</p>
         </div>
@@ -93,13 +93,13 @@
 
         <button type="submit"
           class="w-full bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-bold py-3 rounded-xl shadow-md transition cursor-pointer">
-          Masuk ke Menu Drive Ujian
+          Masuk ke Link Drive Kelas
         </button>
       </form>
     </section>
 
-    <!-- VIEW 2: MENU 3 LINK GOOGLE DRIVE (KELAS X, XI, XII) -->
-    <section id="examSection" class="hidden w-full space-y-6">
+    <!-- VIEW 2: PENYALUR 3 LINK GOOGLE DRIVE (KELAS X, XI, XII) -->
+    <section id="drivePortalSection" class="hidden w-full space-y-6">
       <!-- Kartu Identitas Peserta -->
       <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
@@ -109,7 +109,7 @@
           <h2 id="displayNama" class="text-xl font-extrabold text-slate-900 mt-2">-</h2>
           <p class="text-sm text-slate-600">
             NISN/No. Peserta: <span id="displayNisn" class="font-semibold text-slate-800">-</span> &bull;
-            Kelas Terpilih: <span id="displayKelas" class="font-semibold text-emerald-800">-</span>
+            Kelas: <span id="displayKelas" class="font-semibold text-emerald-800">-</span>
           </p>
         </div>
 
@@ -125,18 +125,12 @@
         </div>
       </div>
 
-      <!-- Petunjuk Singkat -->
-      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-950">
-        <p class="font-bold mb-1">Petunjuk Akses Google Drive:</p>
-        <ul class="list-disc list-inside space-y-1 text-amber-900">
-          <li>Klik tombol <strong>Buka Google Drive</strong> sesuai jenjang kelas kamu (<strong>Kelas X</strong>, <strong>Kelas XI</strong>, atau <strong>Kelas XII</strong>).</li>
-          <li>Pastikan mengisi identitas pada form/berkas di dalam Drive sesuai data yang sudah kamu masukkan.</li>
-        </ul>
-      </div>
-
-      <!-- 3 Kartu Link Google Drive -->
+      <!-- 3 Link Google Drive Kelas X, XI, XII -->
       <div>
-        <h3 class="text-base font-extrabold text-slate-800 mb-3">Akses Google Drive Ujian (Kelas X, XI, XII)</h3>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
+          <h3 class="text-base font-extrabold text-slate-800">Pilih Link Google Drive Sesuai Kelas</h3>
+          <p class="text-xs text-slate-500">Klik tombol di bawah untuk menuju Google Drive masing-masing kelas</p>
+        </div>
         <div id="driveGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <!-- Diisi otomatis via JavaScript -->
         </div>
@@ -150,7 +144,7 @@
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <p>&copy; 2026 Panitia Ujian SMAS Nasyrul Ulum Gegesik. All rights reserved.</p>
       <button onclick="openAdminModal()" class="text-slate-400 hover:text-emerald-700 font-medium underline cursor-pointer">
-        Pengaturan Link Drive & Token (Admin)
+        Atur Link Drive & Token (Admin)
       </button>
     </div>
   </footer>
@@ -159,7 +153,7 @@
   <div id="adminModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b pb-3">
-        <h3 class="font-extrabold text-slate-800">Pengaturan Token & 3 Link Google Drive</h3>
+        <h3 class="font-extrabold text-slate-800">Pengaturan Token & Link Drive Kelas</h3>
         <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg cursor-pointer">&times;</button>
       </div>
 
@@ -200,7 +194,7 @@
 
   <script>
     // =========================================================================
-    // PENGATURAN UTAMA (EDIT BAGIAN INI DI GITHUB UNTUK MENGUBAH TOKEN & DRIVE)
+    // PENGATURAN UTAMA (UBAH TOKEN & 3 LINK GOOGLE DRIVE KELAS X, XI, XII)
     // =========================================================================
     const DEFAULT_CONFIG = {
       adminPassword: "admin123",
@@ -209,19 +203,16 @@
         {
           kodeKelas: "X",
           judul: "Google Drive Kelas X",
-          keterangan: "Akses folder ujian & berkas peserta didik Kelas X.",
           linkDrive: "https://drive.google.com/drive/folders/LINK-DRIVE-KELAS-X"
         },
         {
           kodeKelas: "XI",
           judul: "Google Drive Kelas XI",
-          keterangan: "Akses folder ujian & berkas peserta didik Kelas XI.",
           linkDrive: "https://drive.google.com/drive/folders/LINK-DRIVE-KELAS-XI"
         },
         {
           kodeKelas: "XII",
           judul: "Google Drive Kelas XII",
-          keterangan: "Akses folder ujian & berkas peserta didik Kelas XII.",
           linkDrive: "https://drive.google.com/drive/folders/LINK-DRIVE-KELAS-XII"
         }
       ]
@@ -267,7 +258,7 @@
               ${isSelected ? `<span class="text-[11px] font-bold text-emerald-700">Kelas Anda</span>` : ""}
             </div>
             <h4 class="text-base font-extrabold text-slate-900">${item.judul}</h4>
-            <p class="text-xs text-slate-600 mt-1">${item.keterangan}</p>
+            <p class="text-xs text-slate-500 mt-1">Akses Google Drive khusus Kelas ${item.kodeKelas}</p>
           </div>
           <a href="${item.linkDrive}" target="_blank" rel="noopener noreferrer"
             class="w-full inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm py-2.5 px-4 rounded-xl transition">
@@ -298,21 +289,21 @@
       errorMsg.classList.add("hidden");
       const studentData = { nisn, nama, kelas };
       sessionStorage.setItem("nu_drive_student", JSON.stringify(studentData));
-      showExamRoom(studentData);
+      showDrivePortal(studentData);
     });
 
-    function showExamRoom(student) {
+    function showDrivePortal(student) {
       document.getElementById("displayNama").textContent = student.nama;
       document.getElementById("displayNisn").textContent = student.nisn;
       document.getElementById("displayKelas").textContent = `Kelas ${student.kelas}`;
       renderDriveCards(student.kelas);
       document.getElementById("loginSection").classList.add("hidden");
-      document.getElementById("examSection").classList.remove("hidden");
+      document.getElementById("drivePortalSection").classList.remove("hidden");
     }
 
     function logout() {
       sessionStorage.removeItem("nu_drive_student");
-      document.getElementById("examSection").classList.add("hidden");
+      document.getElementById("drivePortalSection").classList.add("hidden");
       document.getElementById("loginSection").classList.remove("hidden");
       document.getElementById("token").value = "";
     }
@@ -331,7 +322,7 @@
     // Cek sesi login aktif saat refresh
     const savedStudent = JSON.parse(sessionStorage.getItem("nu_drive_student"));
     if (savedStudent) {
-      showExamRoom(savedStudent);
+      showDrivePortal(savedStudent);
     }
 
     // Fungsi Modal Admin
@@ -367,7 +358,6 @@
           <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
             <p class="text-xs font-bold text-emerald-800">Link Drive Kelas ${d.kodeKelas}</p>
             <input type="text" id="driveJudul_${idx}" value="${d.judul}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="Judul Drive" />
-            <input type="text" id="driveKet_${idx}" value="${d.keterangan}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="Keterangan" />
             <input type="url" id="driveLink_${idx}" value="${d.linkDrive}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="https://drive.google.com/..." />
           </div>
         `;
@@ -378,7 +368,6 @@
       appConfig.tokenUjian = document.getElementById("editToken").value.trim().toUpperCase() || "NU2026";
       appConfig.driveKelas.forEach((d, idx) => {
         d.judul = document.getElementById(`driveJudul_${idx}`).value.trim();
-        d.keterangan = document.getElementById(`driveKet_${idx}`).value.trim();
         d.linkDrive = document.getElementById(`driveLink_${idx}`).value.trim();
       });
 
