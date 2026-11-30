@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Login Ujian - SMAS Nasyrul Ulum Gegesik</title>
+  <!-- Favicon Logo Sekolah di Tab Browser -->
+  <link rel="icon" type="image/jpeg" href="NU.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,9 +27,17 @@
   <header class="bg-pattern text-white shadow-lg border-b-4 border-amber-400">
     <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-4 text-center sm:text-left">
-        <div class="w-14 h-14 rounded-2xl bg-amber-400 text-emerald-950 font-extrabold text-xl flex items-center justify-center shadow-md shrink-0">
-          NU
+        <!-- LOGO SEKOLAH -->
+        <div class="w-16 h-16 rounded-2xl bg-black/90 p-1.5 flex items-center justify-center shadow-md border-2 border-amber-400 shrink-0 overflow-hidden">
+          <img
+            src="NU.jpg"
+            alt="Logo SMAS Nasyrul Ulum Gegesik"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span style="display:none;" class="w-full h-full items-center justify-center text-amber-400 font-extrabold text-xl">NU</span>
         </div>
+
         <div>
           <p class="text-xs uppercase tracking-widest text-amber-300 font-semibold">Portal Penyalur Drive Ujian</p>
           <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">SMAS NASYRUL ULUM GEGESIK</h1>
