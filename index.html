@@ -51,125 +51,115 @@
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-8">
+  <!-- 3 KOLOM INFORMASI PUBLIK (BISA DIEDIT ADMIN, MUNCUL UNTUK SEMUA SISWA) -->
+  <section class="max-w-5xl w-full mx-auto px-4 pt-6">
+    <div class="flex items-center justify-between gap-2 mb-2.5">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">Informasi Resmi Panitia Ujian</span>
+      <span class="text-[11px] text-slate-500">Auto-update dari Admin</span>
+    </div>
+    <div id="infoCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- Diisi otomatis dari konfigurasi -->
+    </div>
+  </section>
 
-    <!-- 3 KOLOM INFORMASI UNTUK SEMUA SISWA (AUTO MUNCUL, HANYA BISA DIEDIT ADMIN) -->
-    <section aria-label="Papan Informasi" class="space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 class="text-sm sm:text-base font-extrabold text-slate-800 uppercase tracking-wide">
-          Informasi Resmi Ujian
-        </h2>
-        <span id="infoSyncBadge" class="text-[11px] font-semibold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">
-          Terbaru
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 flex items-center justify-center">
+
+    <!-- VIEW 1: HALAMAN LOGIN & ABSENSI SISWA -->
+    <section id="loginSection" class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      <div class="bg-emerald-800 px-6 py-4 text-white flex items-center justify-between">
+        <div>
+          <h2 class="font-bold text-lg">Login & Absensi Peserta</h2>
+          <p class="text-xs text-emerald-100">Login otomatis merekam absensi ke Excel/Sheet</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-950/70 text-emerald-300 px-3 py-1 rounded-full border border-emerald-600">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Aktif
         </span>
       </div>
 
-      <div id="infoCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- Diisi otomatis via JavaScript -->
-      </div>
+      <form id="loginForm" class="p-6 space-y-4">
+        <div>
+          <label for="nisn" class="block text-sm font-semibold text-slate-700 mb-1">Nomor Peserta / NISN</label>
+          <input type="text" id="nisn" required placeholder="Contoh: 0081234567"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-sm" />
+        </div>
+
+        <div>
+          <label for="nama" class="block text-sm font-semibold text-slate-700 mb-1">Nama Lengkap Siswa</label>
+          <input type="text" id="nama" required placeholder="Masukkan nama lengkap sesuai absen"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-sm" />
+        </div>
+
+        <div>
+          <label for="kelas" class="block text-sm font-semibold text-slate-700 mb-1">Kelas</label>
+          <select id="kelas" required
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-sm bg-white">
+            <option value="">-- Pilih Kelas --</option>
+            <option value="X">Kelas X</option>
+            <option value="XI">Kelas XI</option>
+            <option value="XII">Kelas XII</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="token" class="block text-sm font-semibold text-slate-700 mb-1">Token Ujian Sesuai Kelas</label>
+          <input type="text" id="token" required placeholder="Masukkan token kelas (X / XI / XII)"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-sm uppercase tracking-wider font-semibold" />
+        </div>
+
+        <div id="errorMsg" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-medium px-3.5 py-2.5 rounded-xl">
+          Token tidak sesuai dengan kelas yang dipilih. Silakan periksa kembali atau tanyakan kepada pengawas ruang.
+        </div>
+
+        <button type="submit"
+          class="w-full bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-bold py-3 rounded-xl shadow-md transition cursor-pointer">
+          Catat Absensi & Masuk Drive Kelas
+        </button>
+      </form>
     </section>
 
-    <!-- AREA LOGIN ATAU PORTAL DRIVE -->
-    <div class="flex items-center justify-center">
-
-      <!-- VIEW 1: HALAMAN LOGIN & ABSENSI SISWA -->
-      <section id="loginSection" class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
-        <div class="bg-emerald-800 px-6 py-4 text-white flex items-center justify-between">
-          <div>
-            <h2 class="font-bold text-lg">Login & Absensi Peserta</h2>
-            <p class="text-xs text-emerald-100">Data absensi otomatis terekam ke rekap sekolah</p>
-          </div>
-          <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-950/70 text-emerald-300 px-3 py-1 rounded-full border border-emerald-600">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Aktif
-          </span>
-        </div>
-
-        <form id="loginForm" class="p-6 space-y-4">
-          <div>
-            <label for="nisn" class="block text-sm font-semibold text-slate-700 mb-1">Nomor Peserta / NISN</label>
-            <input type="text" id="nisn" required placeholder="Contoh: 0081234567"
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-sm" />
-          </div>
-
-          <div>
-            <label for="nama" class="block text-sm font-semibold text-slate-700 mb-1">Nama Lengkap Siswa</label>
-            <input type="text" id="nama" required placeholder="Masukkan nama lengkap sesuai absen"
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-sm" />
-          </div>
-
-          <div>
-            <label for="kelas" class="block text-sm font-semibold text-slate-700 mb-1">Kelas</label>
-            <select id="kelas" required
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-sm bg-white">
-              <option value="">-- Pilih Kelas --</option>
-              <option value="X">Kelas X</option>
-              <option value="XI">Kelas XI</option>
-              <option value="XII">Kelas XII</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="token" class="block text-sm font-semibold text-slate-700 mb-1">Token Ujian Sesuai Kelas</label>
-            <input type="text" id="token" required placeholder="Masukkan token kelas (X / XI / XII)"
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-sm uppercase tracking-wider font-semibold" />
-          </div>
-
-          <div id="errorMsg" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-medium px-3.5 py-2.5 rounded-xl">
-            Token tidak sesuai dengan kelas yang dipilih. Silakan periksa kembali atau tanyakan kepada pengawas ruang.
-          </div>
-
-          <button type="submit" id="submitLoginBtn"
-            class="w-full bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-bold py-3 rounded-xl shadow-md transition cursor-pointer">
-            Catat Absensi & Masuk Drive Kelas
-          </button>
-        </form>
-      </section>
-
-      <!-- VIEW 2: KONFIRMASI ABSENSI & PENYALUR 3 LINK GOOGLE DRIVE -->
-      <section id="drivePortalSection" class="hidden w-full space-y-6">
-        <!-- Kartu Status Absensi & Identitas Peserta -->
-        <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
-                Absensi Tercatat
-              </span>
-              <span id="displayWaktuAbsen" class="text-xs font-semibold text-slate-500">-</span>
-            </div>
-            <h2 id="displayNama" class="text-xl font-extrabold text-slate-900 mt-2">-</h2>
-            <p class="text-sm text-slate-600">
-              NISN/No. Peserta: <span id="displayNisn" class="font-semibold text-slate-800">-</span> &bull;
-              Kelas: <span id="displayKelas" class="font-semibold text-emerald-800">-</span>
-            </p>
-            <p id="syncStatusText" class="text-xs text-emerald-700 mt-1 font-medium"></p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="copyIdentity()" id="copyBtn"
-              class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold border border-amber-300 transition cursor-pointer">
-              Salin Data Identitas
-            </button>
-            <button onclick="logout()"
-              class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-700 text-xs font-bold border border-slate-300 transition cursor-pointer">
-              Keluar
-            </button>
-          </div>
-        </div>
-
-        <!-- 3 Link Google Drive Kelas X, XI, XII -->
+    <!-- VIEW 2: KONFIRMASI ABSENSI & PENYALUR 3 LINK GOOGLE DRIVE -->
+    <section id="drivePortalSection" class="hidden w-full space-y-6">
+      <!-- Kartu Status Absensi & Identitas Peserta -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
-            <h3 class="text-base font-extrabold text-slate-800">Pilih Link Google Drive Sesuai Kelas</h3>
-            <p class="text-xs text-slate-500">Klik tombol di bawah untuk menuju Google Drive masing-masing kelas</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+              Absensi Tercatat
+            </span>
+            <span id="displayWaktuAbsen" class="text-xs font-semibold text-slate-500">-</span>
           </div>
-          <div id="driveGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <!-- Diisi otomatis via JavaScript -->
-          </div>
+          <h2 id="displayNama" class="text-xl font-extrabold text-slate-900 mt-2">-</h2>
+          <p class="text-sm text-slate-600">
+            NISN/No. Peserta: <span id="displayNisn" class="font-semibold text-slate-800">-</span> &bull;
+            Kelas: <span id="displayKelas" class="font-semibold text-emerald-800">-</span>
+          </p>
+          <p id="syncStatusText" class="text-xs text-emerald-700 mt-1 font-medium"></p>
         </div>
-      </section>
 
-    </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="copyIdentity()" id="copyBtn"
+            class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold border border-amber-300 transition cursor-pointer">
+            Salin Data Identitas
+          </button>
+          <button onclick="logout()"
+            class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-700 text-xs font-bold border border-slate-300 transition cursor-pointer">
+            Keluar
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Link Google Drive Kelas X, XI, XII -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
+          <h3 class="text-base font-extrabold text-slate-800">Pilih Link Google Drive Sesuai Kelas</h3>
+          <p class="text-xs text-slate-500">Klik tombol di bawah untuk menuju Google Drive masing-masing kelas</p>
+        </div>
+        <div id="driveGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Diisi otomatis via JavaScript -->
+        </div>
+      </div>
+    </section>
 
   </main>
 
@@ -184,16 +174,16 @@
     </div>
   </footer>
 
-  <!-- MODAL ADMIN (KHUSUS ADMIN: 3 KOLOM INFORMASI, TOKEN PER KELAS & LINK DRIVE) -->
+  <!-- MODAL ADMIN (KHUSUS LOGIN ADMIN: 3 KOLOM INFORMASI, TOKEN, LINK DRIVE & REKAP ABSENSI) -->
   <div id="adminModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b pb-3">
-        <h3 class="font-extrabold text-slate-800">Menu Admin — Informasi, Token & Link Drive</h3>
+        <h3 class="font-extrabold text-slate-800">Menu Admin — Informasi, Token, Drive & Rekap Absensi</h3>
         <button type="button" onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg cursor-pointer">&times;</button>
       </div>
 
       <div id="adminAuthBox" class="space-y-3">
-        <p class="text-xs text-slate-600">Masukkan sandi admin untuk mengedit 3 kolom informasi, token per kelas, atau link Google Drive. Data absensi terekam langsung ke Excel/Google Sheets admin.</p>
+        <p class="text-xs text-slate-600">Area ini khusus Admin. Masukkan sandi admin untuk mengedit 3 kolom informasi, token per kelas, link drive, atau membuka data rekap absensi.</p>
         <input type="password" id="adminPassInput" placeholder="Sandi Admin (default: admin123)"
           class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
         <button type="button" onclick="verifyAdmin()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2 rounded-xl text-sm cursor-pointer">
@@ -201,50 +191,123 @@
         </button>
       </div>
 
-      <div id="adminEditorBox" class="hidden space-y-4">
-        <div class="bg-amber-50 border border-amber-200 text-amber-950 text-xs p-3 rounded-xl">
-          <strong>Keamanan Rekap Absensi:</strong> Riwayat absensi tidak ditampilkan di halaman siswa maupun modal publik—data langsung dikirim ke 1 Excel/Google Sheets yang hanya diakses akun Admin.
-        </div>
-
-        <!-- URL Google Apps Script (1 Excel / Google Sheets Terpusat) -->
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">URL Google Apps Script (Rekap 1 Excel & Sinkronisasi Info)</label>
-          <input type="url" id="editAppsScriptUrl" placeholder="https://script.google.com/macros/s/.../exec"
-            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs" />
-        </div>
-
-        <!-- 3 Kolom Informasi Khusus Edit Admin -->
-        <div class="space-y-2.5">
-          <p class="text-xs font-extrabold text-emerald-900">3 Kolom Informasi (Tampil untuk Semua Siswa)</p>
-          <div id="editInfoContainer" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
-        </div>
-
-        <!-- Token Per Kelas -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Token Kelas X</label>
-            <input type="text" id="editTokenX" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs uppercase font-bold" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Token Kelas XI</label>
-            <input type="text" id="editTokenXI" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs uppercase font-bold" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Token Kelas XII</label>
-            <input type="text" id="editTokenXII" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs uppercase font-bold" />
-          </div>
-        </div>
-
-        <!-- Editor 3 Link Drive -->
-        <div id="editDriveContainer" class="space-y-3"></div>
-
-        <div class="flex gap-2 pt-2">
-          <button type="button" onclick="saveAdminConfig()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-sm cursor-pointer">
-            Simpan Perubahan
+      <div id="adminEditorBox" class="hidden space-y-5">
+        <!-- Tab Navigasi Admin -->
+        <div class="flex flex-wrap gap-2 border-b pb-2">
+          <button type="button" id="tabInfoBtn" onclick="switchAdminTab('info')"
+            class="px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold cursor-pointer">
+            3 Kolom Informasi
           </button>
-          <button type="button" onclick="resetDefaultConfig()" class="px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2.5 rounded-xl text-xs cursor-pointer">
-            Reset Default
+          <button type="button" id="tabConfigBtn" onclick="switchAdminTab('config')"
+            class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">
+            Token & Link Drive
           </button>
+          <button type="button" id="tabAttendanceBtn" onclick="switchAdminTab('attendance')"
+            class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">
+            Rekap Absensi (Khusus Admin)
+          </button>
+        </div>
+
+        <!-- TAB 1: 3 KOLOM INFORMASI (HANYA BISA DIEDIT ADMIN, TAMPIL KE SEMUA SISWA) -->
+        <div id="adminTabInfo" class="space-y-4">
+          <div class="bg-amber-50 border border-amber-200 text-amber-950 text-xs p-3 rounded-xl">
+            <strong>3 Kolom Informasi Siswa:</strong> Perubahan di sini otomatis muncul di halaman utama untuk dilihat seluruh siswa.
+          </div>
+
+          <div id="editInfoContainer" class="space-y-3"></div>
+
+          <div class="flex gap-2 pt-2">
+            <button type="button" onclick="saveAdminConfig()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-sm cursor-pointer">
+              Simpan & Tampilkan ke Siswa
+            </button>
+            <button type="button" onclick="resetDefaultConfig()" class="px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2.5 rounded-xl text-xs cursor-pointer">
+              Reset Default
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 2: KONFIGURASI TOKEN & LINK DRIVE -->
+        <div id="adminTabConfig" class="hidden space-y-4">
+          <div class="bg-blue-50 border border-blue-200 text-blue-800 text-xs p-3 rounded-xl">
+            <strong>Auto-Save ke 1 Excel / Google Sheets:</strong> Masukkan URL Web App Google Apps Script di kolom di bawah agar setiap siswa login langsung tersimpan otomatis ke 1 sheet/Excel.
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Token Kelas X</label>
+              <input type="text" id="editTokenX" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs uppercase font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Token Kelas XI</label>
+              <input type="text" id="editTokenXI" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs uppercase font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Token Kelas XII</label>
+              <input type="text" id="editTokenXII" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs uppercase font-bold" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">URL Google Apps Script (Auto-Save Absensi ke 1 Excel/Sheet)</label>
+            <input type="url" id="editWebhookUrl" placeholder="https://script.google.com/macros/s/..."
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs" />
+          </div>
+
+          <!-- Editor 3 Link Drive -->
+          <div id="editDriveContainer" class="space-y-3"></div>
+
+          <div class="flex gap-2 pt-2">
+            <button type="button" onclick="saveAdminConfig()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-sm cursor-pointer">
+              Simpan Perubahan
+            </button>
+            <button type="button" onclick="resetDefaultConfig()" class="px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2.5 rounded-xl text-xs cursor-pointer">
+              Reset Default
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 3: REKAP ABSENSI (HANYA BISA DIAKSES SETELAH LOGIN ADMIN) -->
+        <div id="adminTabAttendance" class="hidden space-y-3">
+          <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs p-3 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <strong>Akses Terbatas Admin:</strong> Rekap absensi tidak ditampilkan terbuka di halaman siswa. Data terpusat auto-save ke file Excel/Google Sheets yang terhubung.
+            </div>
+            <a id="sheetLinkBtn" href="#" target="_blank" rel="noopener noreferrer"
+              class="hidden px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shrink-0 text-center">
+              Buka File Excel / Sheet
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs text-slate-600">Riwayat absensi di browser admin (<strong id="attendanceCountText">0</strong> data):</p>
+            <div class="flex gap-2">
+              <button type="button" onclick="exportAttendanceCSV()"
+                class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+                Download CSV / Excel
+              </button>
+              <button type="button" onclick="clearAttendanceLogs()"
+                class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold cursor-pointer">
+                Hapus Riwayat Lokal
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-64">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 text-slate-700 font-bold border-b">
+                <tr>
+                  <th class="p-2.5">Waktu</th>
+                  <th class="p-2.5">NISN</th>
+                  <th class="p-2.5">Nama</th>
+                  <th class="p-2.5">Kelas</th>
+                  <th class="p-2.5">Token</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody" class="divide-y divide-slate-100">
+                <!-- Diisi otomatis -->
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -253,27 +316,31 @@
   <script>
     const DEFAULT_CONFIG = {
       adminPassword: "admin123",
-      appsScriptUrl: "", // Tempel Web App URL Google Apps Script agar auto-save ke 1 Excel/Sheets
       tokenPerKelas: {
         X: "SMANU10",
         XI: "SMANU11",
         XII: "SMANU12"
       },
-      informasi: [
+      // Isi URL Web App Google Apps Script agar setiap siswa login otomatis tersimpan ke 1 Excel/Sheet
+      attendanceWebhookUrl: "",
+      // Isi URL file Google Sheets / Excel Master jika ingin tombol pintas dibuka oleh admin
+      masterSheetUrl: "",
+      // 3 Kolom Informasi yang hanya bisa diedit Admin, namun tampil untuk semua siswa
+      informasiTigaKolom: [
         {
-          kolom: "1",
-          judul: "Informasi 1",
-          isi: "Selamat datang di portal absensi & akses Google Drive SMAS Nasyrul Ulum Gegesik."
+          label: "Informasi 1",
+          judul: "Jadwal & Ketentuan Ujian",
+          isi: "Pastikan data NISN, Nama Lengkap, dan Kelas sesuai data sekolah sebelum masuk ke folder Google Drive masing-masing kelas."
         },
         {
-          kolom: "2",
-          judul: "Informasi 2",
-          isi: "Masukkan NISN, Nama Lengkap, Kelas, dan Token sesuai kelas masing-masing saat login."
+          label: "Informasi 2",
+          judul: "Token Sesuai Jenjang Kelas",
+          isi: "Gunakan token ujian sesuai kelas yang dipilih saat login. Hubungi pengawas ruang apabila mengalami kendala akses."
         },
         {
-          kolom: "3",
-          judul: "Informasi 3",
-          isi: "Setelah absensi tercatat, pilih tombol Google Drive sesuai kelas untuk mengakses ujian."
+          label: "Informasi 3",
+          judul: "Pengumuman Panitia",
+          isi: "Periksa kembali seluruh berkas dan pengumpulan tugas/ujian di dalam folder kelas sebelum keluar dari halaman."
         }
       ],
       driveKelas: [
@@ -295,8 +362,8 @@
       ]
     };
 
-    let storedConfig = JSON.parse(localStorage.getItem("nu_portal_v2_config"));
-    let appConfig = storedConfig && Array.isArray(storedConfig.driveKelas)
+    let storedConfig = JSON.parse(localStorage.getItem("nu_drive_only_config"));
+    let appConfig = storedConfig
       ? {
           ...DEFAULT_CONFIG,
           ...storedConfig,
@@ -304,11 +371,24 @@
             ...DEFAULT_CONFIG.tokenPerKelas,
             ...(storedConfig.tokenPerKelas || {})
           },
-          informasi: Array.isArray(storedConfig.informasi) && storedConfig.informasi.length === 3
-            ? storedConfig.informasi
-            : DEFAULT_CONFIG.informasi
+          informasiTigaKolom: Array.isArray(storedConfig.informasiTigaKolom) && storedConfig.informasiTigaKolom.length === 3
+            ? storedConfig.informasiTigaKolom
+            : JSON.parse(JSON.stringify(DEFAULT_CONFIG.informasiTigaKolom)),
+          driveKelas: Array.isArray(storedConfig.driveKelas) && storedConfig.driveKelas.length === 3
+            ? storedConfig.driveKelas
+            : JSON.parse(JSON.stringify(DEFAULT_CONFIG.driveKelas))
         }
       : JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+
+    function getAttendanceLogs() {
+      return JSON.parse(localStorage.getItem("nu_attendance_logs") || "[]");
+    }
+
+    function saveAttendanceLog(entry) {
+      const logs = getAttendanceLogs();
+      logs.unshift(entry);
+      localStorage.setItem("nu_attendance_logs", JSON.stringify(logs));
+    }
 
     function updateClock() {
       const now = new Date();
@@ -320,48 +400,36 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    function renderInfoCards() {
+    // Render 3 Kolom Informasi untuk Semua Siswa
+    function renderThreeInfoColumns() {
       const grid = document.getElementById("infoCardsGrid");
+      if (!grid) return;
       grid.innerHTML = "";
-      const items = (appConfig.informasi || DEFAULT_CONFIG.informasi).slice(0, 3);
 
-      items.forEach((info, idx) => {
+      const badgeColors = [
+        "bg-emerald-100 text-emerald-900 border-emerald-200",
+        "bg-amber-100 text-amber-950 border-amber-200",
+        "bg-sky-100 text-sky-900 border-sky-200"
+      ];
+
+      appConfig.informasiTigaKolom.forEach((info, idx) => {
         const card = document.createElement("div");
-        card.className = "bg-white rounded-2xl border border-slate-200 p-4 shadow-xs border-t-4 border-t-emerald-700";
+        card.className = "bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col justify-between";
         card.innerHTML = `
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 bg-amber-300 px-2 py-0.5 rounded">
-              Info ${idx + 1}
+          <div>
+            <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-md border ${badgeColors[idx] || badgeColors[0]}">
+              ${info.label || `Informasi ${idx + 1}`}
             </span>
+            <h4 class="text-sm font-extrabold text-slate-900 mt-2">${info.judul || "-"}</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${info.isi || "-"}</p>
           </div>
-          <h3 class="text-sm font-extrabold text-slate-900">${info.judul || `Informasi ${idx + 1}`}</h3>
-          <p class="text-xs text-slate-600 mt-1 leading-relaxed whitespace-pre-line">${info.isi || ""}</p>
         `;
         grid.appendChild(card);
       });
     }
+    renderThreeInfoColumns();
 
-    async function fetchRemoteInfo() {
-      const url = (appConfig.appsScriptUrl || "").trim();
-      const badge = document.getElementById("infoSyncBadge");
-      if (!url) {
-        badge.textContent = "Lokal";
-        return;
-      }
-      try {
-        const res = await fetch(url);
-        const data = await res.json();
-        if (data && data.status === "ok" && Array.isArray(data.informasi) && data.informasi.length >= 3) {
-          appConfig.informasi = data.informasi.slice(0, 3);
-          localStorage.setItem("nu_portal_v2_config", JSON.stringify(appConfig));
-          renderInfoCards();
-          badge.textContent = "Sinkron Excel/Sheets";
-        }
-      } catch (e) {
-        badge.textContent = "Mode Cache";
-      }
-    }
-
+    // Render 3 Link Google Drive (Kelas X, XI, XII)
     function renderDriveCards(selectedKelas = "") {
       const grid = document.getElementById("driveGrid");
       grid.innerHTML = "";
@@ -398,11 +466,12 @@
       });
     }
 
-    async function sendAttendanceToExcel(payload) {
-      const url = (appConfig.appsScriptUrl || "").trim();
+    // Kirim Absensi Otomatis ke 1 Excel / Google Sheets via Web App
+    async function sendAttendanceToExcelSheet(payload) {
+      const url = (appConfig.attendanceWebhookUrl || "").trim();
       const statusEl = document.getElementById("syncStatusText");
       if (!url) {
-        statusEl.textContent = "Catatan: Hubungkan URL Google Apps Script di Menu Admin agar otomatis tersimpan ke 1 Excel/Sheets.";
+        statusEl.textContent = "Absensi tercatat (hubungkan URL Web App di Menu Admin agar auto-save ke 1 file Excel/Sheet).";
         return;
       }
       try {
@@ -412,9 +481,9 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-        statusEl.textContent = "Absensi berhasil dikirim & auto-save ke file rekap Excel/Google Sheets admin.";
+        statusEl.textContent = "Absensi otomatis tersimpan ke file rekap Excel/Sheet sekolah.";
       } catch (err) {
-        statusEl.textContent = "Gagal mengirim ke server rekap, periksa koneksi internet atau URL Apps Script.";
+        statusEl.textContent = "Absensi tersimpan lokal (periksa koneksi internet untuk auto-save Excel/Sheet).";
       }
     }
 
@@ -434,22 +503,16 @@
       }
 
       errorMsg.classList.add("hidden");
-      const btn = document.getElementById("submitLoginBtn");
-      btn.disabled = true;
-      btn.textContent = "Mencatat Absensi...";
-
       const waktuAbsen = new Date().toLocaleString("id-ID", {
         day: "2-digit", month: "2-digit", year: "numeric",
         hour: "2-digit", minute: "2-digit", second: "2-digit"
       });
 
-      const studentData = { nisn, nama, kelas, waktuAbsen, token: tokenInput };
+      const studentData = { nisn, nama, kelas, waktuAbsen, token: tokenInput, sekolah: "SMAS Nasyrul Ulum Gegesik" };
+      saveAttendanceLog(studentData);
       sessionStorage.setItem("nu_drive_student", JSON.stringify(studentData));
       showDrivePortal(studentData);
-      await sendAttendanceToExcel(studentData);
-
-      btn.disabled = false;
-      btn.textContent = "Catat Absensi & Masuk Drive Kelas";
+      await sendAttendanceToExcelSheet(studentData);
     });
 
     function showDrivePortal(student) {
@@ -480,6 +543,11 @@
       });
     }
 
+    const savedStudent = JSON.parse(sessionStorage.getItem("nu_drive_student"));
+    if (savedStudent) {
+      showDrivePortal(savedStudent);
+    }
+
     function openAdminModal() {
       document.getElementById("adminModal").classList.remove("hidden");
       document.getElementById("adminAuthBox").classList.remove("hidden");
@@ -496,33 +564,68 @@
       if (pass === appConfig.adminPassword) {
         document.getElementById("adminAuthBox").classList.add("hidden");
         document.getElementById("adminEditorBox").classList.remove("hidden");
+        switchAdminTab("info");
         loadAdminFields();
+        renderAttendanceTable();
       } else {
         alert("Sandi admin salah!");
       }
     }
 
-    function loadAdminFields() {
-      document.getElementById("editAppsScriptUrl").value = appConfig.appsScriptUrl || "";
-      document.getElementById("editTokenX").value = appConfig.tokenPerKelas.X || "SMANU10";
-      document.getElementById("editTokenXI").value = appConfig.tokenPerKelas.XI || "SMANU11";
-      document.getElementById("editTokenXII").value = appConfig.tokenPerKelas.XII || "SMANU12";
+    function switchAdminTab(tab) {
+      const infoTab = document.getElementById("adminTabInfo");
+      const cfgTab = document.getElementById("adminTabConfig");
+      const attTab = document.getElementById("adminTabAttendance");
 
+      const infoBtn = document.getElementById("tabInfoBtn");
+      const cfgBtn = document.getElementById("tabConfigBtn");
+      const attBtn = document.getElementById("tabAttendanceBtn");
+
+      const activeCls = "px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold cursor-pointer";
+      const idleCls = "px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer";
+
+      infoTab.classList.add("hidden");
+      cfgTab.classList.add("hidden");
+      attTab.classList.add("hidden");
+      infoBtn.className = idleCls;
+      cfgBtn.className = idleCls;
+      attBtn.className = idleCls;
+
+      if (tab === "info") {
+        infoTab.classList.remove("hidden");
+        infoBtn.className = activeCls;
+      } else if (tab === "config") {
+        cfgTab.classList.remove("hidden");
+        cfgBtn.className = activeCls;
+      } else {
+        attTab.classList.remove("hidden");
+        attBtn.className = activeCls;
+        renderAttendanceTable();
+      }
+    }
+
+    function loadAdminFields() {
+      // Muat 3 Kolom Informasi
       const infoContainer = document.getElementById("editInfoContainer");
       infoContainer.innerHTML = "";
-      const infos = (appConfig.informasi || DEFAULT_CONFIG.informasi).slice(0, 3);
-      infos.forEach((info, idx) => {
+      appConfig.informasiTigaKolom.forEach((info, idx) => {
         infoContainer.innerHTML += `
-          <div class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/50 space-y-2">
-            <p class="text-xs font-extrabold text-emerald-900">Kolom Info ${idx + 1}</p>
-            <input type="text" id="infoJudul_${idx}" value="${info.judul || `Informasi ${idx + 1}`}"
-              class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-semibold" placeholder="Judul" />
-            <textarea id="infoIsi_${idx}" rows="3"
-              class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="Isi informasi">${info.isi || ""}</textarea>
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+            <p class="text-xs font-bold text-emerald-800">Kolom Informasi ${idx + 1}</p>
+            <input type="text" id="infoLabel_${idx}" value="${info.label || `Informasi ${idx + 1}`}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-semibold" placeholder="Label Singkat (misal: Pengumuman)" />
+            <input type="text" id="infoJudul_${idx}" value="${info.judul || ""}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-bold" placeholder="Judul Informasi" />
+            <textarea id="infoIsi_${idx}" rows="2" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" placeholder="Isi informasi yang tampil di web siswa">${info.isi || ""}</textarea>
           </div>
         `;
       });
 
+      // Muat Token & Webhook
+      document.getElementById("editTokenX").value = appConfig.tokenPerKelas.X || "SMANU10";
+      document.getElementById("editTokenXI").value = appConfig.tokenPerKelas.XI || "SMANU11";
+      document.getElementById("editTokenXII").value = appConfig.tokenPerKelas.XII || "SMANU12";
+      document.getElementById("editWebhookUrl").value = appConfig.attendanceWebhookUrl || "";
+
+      // Muat 3 Link Drive
       const driveContainer = document.getElementById("editDriveContainer");
       driveContainer.innerHTML = "";
       appConfig.driveKelas.forEach((d, idx) => {
@@ -534,66 +637,98 @@
           </div>
         `;
       });
+
+      const sheetBtn = document.getElementById("sheetLinkBtn");
+      if (appConfig.masterSheetUrl) {
+        sheetBtn.href = appConfig.masterSheetUrl;
+        sheetBtn.classList.remove("hidden");
+      } else {
+        sheetBtn.classList.add("hidden");
+      }
     }
 
-    async function saveAdminConfig() {
-      appConfig.appsScriptUrl = document.getElementById("editAppsScriptUrl").value.trim();
+    function saveAdminConfig() {
+      appConfig.informasiTigaKolom = appConfig.informasiTigaKolom.map((info, idx) => ({
+        label: document.getElementById(`infoLabel_${idx}`)?.value.trim() || `Informasi ${idx + 1}`,
+        judul: document.getElementById(`infoJudul_${idx}`)?.value.trim() || "",
+        isi: document.getElementById(`infoIsi_${idx}`)?.value.trim() || ""
+      }));
+
       appConfig.tokenPerKelas = {
         X: document.getElementById("editTokenX").value.trim().toUpperCase() || "SMANU10",
         XI: document.getElementById("editTokenXI").value.trim().toUpperCase() || "SMANU11",
         XII: document.getElementById("editTokenXII").value.trim().toUpperCase() || "SMANU12"
       };
-
-      const updatedInfo = [];
-      for (let idx = 0; idx < 3; idx++) {
-        updatedInfo.push({
-          kolom: String(idx + 1),
-          judul: document.getElementById(`infoJudul_${idx}`).value.trim() || `Informasi ${idx + 1}`,
-          isi: document.getElementById(`infoIsi_${idx}`).value.trim()
-        });
-      }
-      appConfig.informasi = updatedInfo;
+      appConfig.attendanceWebhookUrl = document.getElementById("editWebhookUrl").value.trim();
 
       appConfig.driveKelas.forEach((d, idx) => {
         d.judul = document.getElementById(`driveJudul_${idx}`).value.trim();
         d.linkDrive = document.getElementById(`driveLink_${idx}`).value.trim();
       });
 
-      localStorage.setItem("nu_portal_v2_config", JSON.stringify(appConfig));
-      renderInfoCards();
+      localStorage.setItem("nu_drive_only_config", JSON.stringify(appConfig));
+      renderThreeInfoColumns();
       const student = JSON.parse(sessionStorage.getItem("nu_drive_student"));
       renderDriveCards(student ? student.kelas : "");
-
-      if (appConfig.appsScriptUrl) {
-        try {
-          await fetch(appConfig.appsScriptUrl, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "save_info", informasi: updatedInfo })
-          });
-        } catch (e) {}
-      }
-
-      alert("Perubahan berhasil disimpan!");
+      alert("Perubahan berhasil disimpan dan diterapkan ke halaman!");
       closeAdminModal();
     }
 
     function resetDefaultConfig() {
-      localStorage.removeItem("nu_portal_v2_config");
+      localStorage.removeItem("nu_drive_only_config");
       appConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
       loadAdminFields();
-      renderInfoCards();
+      renderThreeInfoColumns();
       const student = JSON.parse(sessionStorage.getItem("nu_drive_student"));
       renderDriveCards(student ? student.kelas : "");
       alert("Pengaturan dikembalikan ke bawaan kode!");
     }
 
-    renderInfoCards();
-    fetchRemoteInfo();
-    const savedStudent = JSON.parse(sessionStorage.getItem("nu_drive_student"));
-    if (savedStudent) {
-      showDrivePortal(savedStudent);
+    function renderAttendanceTable() {
+      const logs = getAttendanceLogs();
+      const countEl = document.getElementById("attendanceCountText");
+      if (countEl) countEl.textContent = logs.length;
+      const tbody = document.getElementById("attendanceTableBody");
+      if (!logs.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada data absensi tersimpan di browser ini.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = logs.map((row) => `
+        <tr>
+          <td class="p-2.5 text-slate-600">${row.waktuAbsen}</td>
+          <td class="p-2.5 font-medium">${row.nisn}</td>
+          <td class="p-2.5 font-semibold text-slate-800">${row.nama}</td>
+          <td class="p-2.5">Kelas ${row.kelas}</td>
+          <td class="p-2.5 font-mono text-[11px] text-emerald-800">${row.token || "-"}</td>
+        </tr>
+      `).join("");
+    }
+
+    function exportAttendanceCSV() {
+      const logs = getAttendanceLogs();
+      if (!logs.length) {
+        alert("Belum ada data absensi untuk diunduh.");
+        return;
+      }
+      const header = ["Waktu Absen", "NISN", "Nama Lengkap", "Kelas", "Token"];
+      const rows = logs.map((r) => [r.waktuAbsen, r.nisn, r.nama, r.kelas, r.token || ""]);
+      const csvContent = [header, ...rows]
+        .map((e) => e.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `absensi-ujian-nasyrul-ulum-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearAttendanceLogs() {
+      if (!confirm("Hapus seluruh riwayat absensi di perangkat ini?")) return;
+      localStorage.removeItem("nu_attendance_logs");
+      renderAttendanceTable();
     }
   </script>
 </body>
